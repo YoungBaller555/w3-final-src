@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact</title>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="navbar bg-base-100 border-b border-base-300 px-4">
+      <div class="navbar-start">
+        <a href="/index.html" aria-label="Accueil" class="flex items-center gap-2">
+          <img src="/favicon.svg" alt="Logo du projet" class="h-10 w-10" />
+          <span class="font-bold hidden sm:inline">Mon projet</span>
+        </a>
+      </div>
+      <nav class="navbar-center" aria-label="Navigation principale">
+        <ul class="menu menu-horizontal gap-1 px-1">
+          <li><a class="btn btn-ghost btn-sm" href="/index.html">Accueil</a></li>
+          <li><a class="btn btn-ghost btn-sm" href="/jeu.html">Jeu</a></li>
+          <li><a class="btn btn-ghost btn-sm" href="/contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="navbar-end gap-2">
+        <label class="swap swap-rotate" aria-label="Changer de thème">
+          <input type="checkbox" class="theme-controller" value="synthwave" />
+          <span class="swap-off">☀️</span><span class="swap-on">🌙</span>
+        </label>
+        <button id="sound-toggle" class="btn btn-circle btn-ghost btn-sm" type="button" aria-label="Activer le son" aria-pressed="false">🔇</button>
+      </div>
+    </header>
+
+    <main class="flex-1 container mx-auto p-6">
+      <h1 class="text-3xl font-bold">Contact</h1>
+    </main>
+
+    <footer class="footer footer-center bg-base-200 text-base-content p-6">
+      <p>Projet étudiant réalisé par Prénom Nom.<br />Techniques d'intégration multimédia, Collège Montmorency.<br />Non affilié aux titulaires des droits.</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

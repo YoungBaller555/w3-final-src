@@ -34,26 +34,52 @@
     </header>
 
     <main class="flex-1 container mx-auto p-4 sm:p-6">
-      <h1 class="text-3xl font-bold">Accueil</h1>
+      <h1 class="page-title split-title text-3xl font-bold">Accueil</h1>
 
-      <div class="mt-6 flex justify-center">
-        <a href="/jeu.html" class="btn btn-primary btn-wide sm:btn-lg">Jouer maintenant</a>
-      </div>
+      <section class="relative mt-6 min-h-72 overflow-hidden rounded-3xl border border-base-300 sm:min-h-96" aria-label="Présentation SKYHIGH">
+        <video
+          class="absolute inset-0 h-full w-full object-cover"
+          src="/assets/footage.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          aria-label="Vidéo de présentation SKYHIGH"
+        ></video>
+        <div class="absolute inset-0 bg-black/45"></div>
 
-      <h2 class="mt-8 text-center text-2xl font-bold sm:text-3xl">Galerie SKYHIGH</h2>
-      <section id="skyhigh-gallery" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Galerie SKYHIGH">
-        <a href="/assets/screenshot1.png" data-pswp-width="2533" data-pswp-height="934" class="block overflow-hidden rounded-lg border border-base-300">
-          <img src="/assets/screenshot1.png" alt="Capture d’écran SKYHIGH 1" class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105" />
+        <div class="relative z-10 flex min-h-72 flex-col items-center justify-center px-6 text-center text-white sm:min-h-96">
+          <p class="text-xs font-bold uppercase tracking-widest sm:text-sm">Explorez l’univers SKYHIGH</p>
+          <h2 class="mt-3 max-w-xl text-3xl font-bold sm:text-4xl lg:text-5xl">Prenez votre envol</h2>
+          <a href="/jeu.html" class="btn btn-primary btn-wide mt-7 sm:btn-lg">Jouer maintenant</a>
+        </div>
+      </section>
+
+      <section id="realscroll-timeline" class="relative z-10 mx-auto mt-8 h-32 w-full max-w-xl overflow-hidden rounded-3xl border border-base-300 bg-base-200 sm:h-40 lg:h-44 lg:max-w-2xl" aria-label="Animation realscroll SKYHIGH">
+        <a href="/contact.html" aria-label="Contacter SKYHIGH" class="absolute left-1/2 top-1/2 z-10 block w-[30%] max-w-xs -translate-x-1/2 -translate-y-1/2 sm:w-[28%]">
+          <img id="realscroll-image" src="/assets/realscroll.png" alt="Realscroll SKYHIGH" class="w-full object-contain" />
         </a>
-        <a href="/assets/screenshot2.png" data-pswp-width="2509" data-pswp-height="921" class="block overflow-hidden rounded-lg border border-base-300">
-          <img src="/assets/screenshot2.png" alt="Capture d’écran SKYHIGH 2" class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105" />
-        </a>
-        <a href="/assets/sceenshot3.png" data-pswp-width="2529" data-pswp-height="933" class="block overflow-hidden rounded-lg border border-base-300">
-          <img src="/assets/sceenshot3.png" alt="Capture d’écran SKYHIGH 3" class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105" />
-        </a>
-        <a href="/assets/screenshot4.png" data-pswp-width="2523" data-pswp-height="931" class="block overflow-hidden rounded-lg border border-base-300">
-          <img src="/assets/screenshot4.png" alt="Capture d’écran SKYHIGH 4" class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105" />
-        </a>
+      </section>
+
+      <section id="logo-motion-scene" class="relative mt-8 h-72 w-full overflow-hidden rounded-3xl border border-base-300 bg-base-200 sm:h-80" aria-label="Animation MotionPath SKYHIGH">
+        <svg class="absolute inset-0 h-full w-full" viewBox="0 0 1000 300" fill="none" aria-hidden="true">
+          <path id="logo-motion-path" d="M 80 220 C 220 40, 380 40, 500 150 C 620 260, 780 260, 920 80" stroke="currentColor" stroke-width="3" stroke-dasharray="10 12" opacity="0.18" />
+        </svg>
+        <img id="logo-motion-item" src="/assets/logo_no_background.svg" alt="" class="absolute left-0 top-0 h-24 w-24 object-contain sm:h-28 sm:w-28" />
+      </section>
+
+      <section class="mx-auto mt-8 max-w-4xl rounded-3xl border border-base-300 bg-base-100 p-6 sm:p-8" aria-labelledby="lancement-title">
+        <h2 id="lancement-title" class="text-2xl font-bold sm:text-3xl">Lancement</h2>
+        <div class="mt-6 grid grid-cols-1 gap-4">
+          <article class="rounded-2xl border border-base-300 bg-base-200 p-5">
+            <h3 class="text-sm font-bold text-primary">Date de sortie</h3>
+            <p class="mt-3 text-base sm:text-lg">05/05/2055</p>
+          </article>
+          <article class="rounded-2xl border border-base-300 bg-base-200 p-5">
+            <h3 class="text-sm font-bold text-primary">Plateformes</h3>
+            <p class="mt-3 text-base sm:text-lg">seulement sur PC</p>
+          </article>
+        </div>
       </section>
     </main>
 

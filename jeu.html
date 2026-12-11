@@ -31,7 +31,61 @@
     </header>
 
     <main class="flex-1 container mx-auto p-4 sm:p-6">
-      <h1 class="text-3xl font-bold">Jeu</h1>
+      <h2 class="split-title text-center text-2xl font-bold sm:text-3xl">Galerie SKYHIGH</h2>
+      <section id="skyhigh-gallery" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Galerie SKYHIGH">
+        <a href="/assets/screenshot1.png" data-pswp-width="2533" data-pswp-height="934" class="block overflow-hidden rounded-lg border border-base-300">
+          <img src="/assets/screenshot1.png" alt="Capture d’écran SKYHIGH 1" class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105" />
+        </a>
+        <a href="/assets/screenshot2.png" data-pswp-width="2509" data-pswp-height="921" class="block overflow-hidden rounded-lg border border-base-300">
+          <img src="/assets/screenshot2.png" alt="Capture d’écran SKYHIGH 2" class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105" />
+        </a>
+        <a href="/assets/sceenshot3.png" data-pswp-width="2529" data-pswp-height="933" class="block overflow-hidden rounded-lg border border-base-300">
+          <img src="/assets/sceenshot3.png" alt="Capture d’écran SKYHIGH 3" class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105" />
+        </a>
+        <a href="/assets/screenshot4.png" data-pswp-width="2523" data-pswp-height="931" class="block overflow-hidden rounded-lg border border-base-300">
+          <img src="/assets/screenshot4.png" alt="Capture d’écran SKYHIGH 4" class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105" />
+        </a>
+      </section>
+
+      <h1 class="page-title split-title mt-8 text-3xl font-bold">Jeu</h1>
+      <section id="game-energy" class="relative mt-8 min-h-72 overflow-hidden rounded-3xl border border-base-300 bg-base-200 sm:min-h-96" aria-label="Animation de cellule d'énergie">
+        <img src="/assets/energy_cell.png" alt="Cellule d'énergie SKYHIGH" class="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 object-contain sm:h-56 sm:w-56" />
+      </section>
+      <section id="logo-draw-scene" class="relative mt-8 flex h-72 items-center justify-center overflow-hidden rounded-3xl border border-base-300 bg-base-200 sm:h-80" aria-label="Animation DrawSVG SKYHIGH">
+        <div id="logo-draw-container" class="w-40 max-w-[50%] sm:w-52" aria-hidden="true"></div>
+      </section>
+      <section class="mx-auto mt-8 max-w-4xl rounded-3xl border border-base-300 bg-base-100 p-6 sm:p-8" aria-labelledby="parcours-title">
+        <h2 id="parcours-title" class="text-2xl font-bold sm:text-3xl">Le parcours du joueur</h2>
+        <div class="mt-6 grid grid-cols-1 gap-4">
+          <article class="rounded-2xl border border-base-300 bg-base-200 p-5">
+            <h3 class="text-sm font-bold text-primary">Les différentes zones</h3>
+            <p class="mt-3 text-base sm:text-lg">À préciser.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="mx-auto mt-8 max-w-4xl rounded-3xl border border-base-300 bg-base-100 p-6 sm:p-8" aria-labelledby="concept-title">
+        <h2 id="concept-title" class="text-2xl font-bold sm:text-3xl">Le concept et l'univers du jeu</h2>
+        <div class="mt-6 grid grid-cols-1 gap-4">
+          <article class="rounded-2xl border border-base-300 bg-base-200 p-5">
+            <h3 class="text-sm font-bold text-primary">Concept</h3>
+            <p class="mt-3 text-base sm:text-lg">À préciser.</p>
+          </article>
+          <article class="rounded-2xl border border-base-300 bg-base-200 p-5">
+            <h3 class="text-sm font-bold text-primary">Univers</h3>
+            <p class="mt-3 text-base sm:text-lg">À préciser.</p>
+          </article>
+        </div>
+      </section>
+      <section class="mx-auto mt-8 max-w-4xl rounded-3xl border border-base-300 bg-base-100 p-6 sm:p-8" aria-labelledby="controles-title">
+        <h2 id="controles-title" class="text-2xl font-bold sm:text-3xl">Les contrôles</h2>
+        <div class="mt-6 grid grid-cols-1 gap-4">
+          <article class="rounded-2xl border border-base-300 bg-base-200 p-5">
+            <h3 class="text-sm font-bold text-primary">Commandes</h3>
+            <p class="mt-3 text-base sm:text-lg">À préciser.</p>
+          </article>
+        </div>
+      </section>
     </main>
 
     <footer class="footer footer-center bg-base-200 text-base-content p-4 sm:p-6">

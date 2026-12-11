@@ -15,10 +15,12 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
+    "@emailjs/browser": "^5.0.3",
     "@fontsource/press-start-2p": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "daisyui": "^5.8.3",
     "gsap": "^3.15.1",
+    "photoswipe": "^5.4.4",
     "tailwind": "^2.3.1",
     "tailwindcss": "^4.3.5"
   }

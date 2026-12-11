@@ -1,23 +1,44 @@
 import './style.css'
+import 'photoswipe/style.css'
+import PhotoSwipeLightbox from 'photoswipe/lightbox'
+import './contact.js'
+
+const lightbox = document.querySelector('#skyhigh-gallery')
+
+if (lightbox) {
+  const lightboxInstance = new PhotoSwipeLightbox({
+    gallery: '#skyhigh-gallery',
+    children: 'a',
+    pswpModule: () => import('photoswipe'),
+  })
+
+  lightboxInstance.init()
+}
 
 const themeControllers = document.querySelectorAll('.theme-controller')
-const savedTheme = localStorage.getItem('site-theme') || 'light'
+const savedTheme = localStorage.getItem('site-theme')
+const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+const currentTheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : preferredTheme
 
-document.documentElement.dataset.theme = savedTheme
+function applyTheme(theme) {
+  const isDark = theme === 'dark'
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
+  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+
+  themeControllers.forEach((controller) => {
+    controller.checked = isDark
+    controller.setAttribute('aria-checked', String(isDark))
+    controller.setAttribute('aria-label', isDark ? 'Activer le thème clair' : 'Activer le thème sombre')
+  })
+}
+
+applyTheme(currentTheme)
 
 themeControllers.forEach((controller) => {
-  controller.checked = savedTheme !== 'light'
-
   controller.addEventListener('change', () => {
-    const theme = controller.checked ? 'synthwave' : 'light'
-    document.documentElement.dataset.theme = theme
+    const theme = controller.checked ? 'dark' : 'light'
+    applyTheme(theme)
     localStorage.setItem('site-theme', theme)
-
-    themeControllers.forEach((otherController) => {
-      if (otherController !== controller) {
-        otherController.checked = controller.checked
-      }
-    })
   })
 })
 

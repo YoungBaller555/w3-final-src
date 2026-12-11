@@ -2,43 +2,63 @@
 <html lang="fr" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Accueil</title>
   </head>
   <body class="min-h-screen flex flex-col">
-    <header class="navbar bg-base-100 border-b border-base-300 px-4">
-      <div class="navbar-start">
+    <header class="navbar flex-wrap items-center gap-2 bg-base-100 border-b border-base-300 px-3 sm:px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:flex-nowrap">
+      <div class="navbar-start flex-1 md:flex-none md:w-full md:justify-start">
         <a href="/index.html" aria-label="Accueil" class="flex items-center gap-2">
-          <img src="/favicon.svg" alt="Logo du projet" class="h-10 w-10" />
-          <span class="font-bold hidden sm:inline">Mon projet</span>
+          <img src="/assets/logo.png" alt="Logo SKYHIGH" class="h-10 w-10 object-contain" />
+          <span class="font-bold">SKYHIGH</span>
         </a>
       </div>
 
-      <nav class="navbar-center" aria-label="Navigation principale">
-        <ul class="menu menu-horizontal gap-1 px-1">
-          <li><a class="btn btn-ghost btn-sm" href="/index.html" aria-current="page">Accueil</a></li>
-          <li><a class="btn btn-ghost btn-sm" href="/jeu.html">Jeu</a></li>
-          <li><a class="btn btn-ghost btn-sm" href="/contact.html">Contact</a></li>
+      <nav class="navbar-center order-3 w-full md:order-none md:w-auto md:flex-1 lg:flex-row lg:flex-nowrap lg:justify-center" aria-label="Navigation principale">
+        <ul class="menu menu-horizontal flex-nowrap w-full justify-center gap-1 px-1 md:w-auto">
+          <li><a class="btn btn-ghost btn-xs sm:btn-sm" href="/index.html" aria-current="page">Accueil</a></li>
+          <li><a class="btn btn-ghost btn-xs sm:btn-sm" href="/jeu.html">Jeu</a></li>
+          <li><a class="btn btn-ghost btn-xs sm:btn-sm" href="/contact.html">Contact</a></li>
         </ul>
       </nav>
 
-      <div class="navbar-end gap-2">
-        <label class="swap swap-rotate" aria-label="Changer de thème">
-          <input type="checkbox" class="theme-controller" value="synthwave" />
+      <div class="navbar-end flex-none gap-1 sm:gap-2 md:w-full md:justify-end">
+        <label class="swap swap-rotate shrink-0" aria-label="Changer de thème">
+          <input type="checkbox" class="theme-controller" value="dark" />
           <svg class="swap-off h-5 w-5 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7A1,1,0,0,0,7,5.64l-.71-.71A1,1,0,0,0,4.93,6.34ZM12,8a4,4,0,1,0,4,4A4,4,0,0,0,12,8Zm0,6a2,2,0,1,1,2-2A2,2,0,0,1,12,14Zm7-3a1,1,0,0,0-1,1,1,1,0,0,0,1,1h1a1,1,0,0,0,0-2ZM18.36,7l.71-.71a1,1,0,0,0-1.41-1.41l-.71.71A1,1,0,1,0,18.36,7ZM17.66,16.34a1,1,0,0,0-1.41,1.41l.71.71a1,1,0,0,0,1.41-1.41Z"/></svg>
           <svg class="swap-on h-5 w-5 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.64,13A9,9,0,0,1,11,2.36,1,1,0,0,0,11.36,1,1,1,0,0,0,10.61.35,11,11,0,1,0,23.65,13.39,1,1,0,0,0,21.64,13Z"/></svg>
         </label>
-        <button id="sound-toggle" class="btn btn-circle btn-ghost btn-sm" type="button" aria-label="Activer le son" aria-pressed="false">🔇</button>
+        <button id="sound-toggle" class="btn btn-circle btn-ghost btn-xs sm:btn-sm shrink-0" type="button" aria-label="Activer le son" aria-pressed="false">🔇</button>
       </div>
     </header>
 
-    <main class="flex-1 container mx-auto p-6">
+    <main class="flex-1 container mx-auto p-4 sm:p-6">
       <h1 class="text-3xl font-bold">Accueil</h1>
+
+      <div class="mt-6 flex justify-center">
+        <a href="/jeu.html" class="btn btn-primary btn-wide sm:btn-lg">Jouer maintenant</a>
+      </div>
+
+      <h2 class="mt-8 text-center text-2xl font-bold sm:text-3xl">Galerie SKYHIGH</h2>
+      <section id="skyhigh-gallery" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Galerie SKYHIGH">
+        <a href="/assets/screenshot1.png" data-pswp-width="2533" data-pswp-height="934" class="block overflow-hidden rounded-lg border border-base-300">
+          <img src="/assets/screenshot1.png" alt="Capture d’écran SKYHIGH 1" class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105" />
+        </a>
+        <a href="/assets/screenshot2.png" data-pswp-width="2509" data-pswp-height="921" class="block overflow-hidden rounded-lg border border-base-300">
+          <img src="/assets/screenshot2.png" alt="Capture d’écran SKYHIGH 2" class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105" />
+        </a>
+        <a href="/assets/sceenshot3.png" data-pswp-width="2529" data-pswp-height="933" class="block overflow-hidden rounded-lg border border-base-300">
+          <img src="/assets/sceenshot3.png" alt="Capture d’écran SKYHIGH 3" class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105" />
+        </a>
+        <a href="/assets/screenshot4.png" data-pswp-width="2523" data-pswp-height="931" class="block overflow-hidden rounded-lg border border-base-300">
+          <img src="/assets/screenshot4.png" alt="Capture d’écran SKYHIGH 4" class="h-48 w-full object-cover transition-transform duration-300 hover:scale-105" />
+        </a>
+      </section>
     </main>
 
-    <footer class="footer footer-center bg-base-200 text-base-content p-6">
-      <p>Projet étudiant réalisé par Prénom Nom.<br />Techniques d'intégration multimédia, Collège Montmorency.<br />Non affilié aux titulaires des droits.</p>
+    <footer class="footer footer-center bg-base-200 text-base-content p-4 sm:p-6">
+      <p>Projet étudiant réalisé par Vasile Dominique Sulici.<br />Techniques d'intégration multimédia, Collège Montmorency.<br />Assets de Papermouse Productions.</p>
     </footer>
 
     <script type="module" src="/src/main.js"></script>

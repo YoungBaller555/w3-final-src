@@ -22,6 +22,56 @@ if (lightbox) {
   lightboxInstance.init()
 }
 
+const ludiqueLink = document.querySelector('#ludique-link')
+
+if (ludiqueLink) {
+  gsap.set(ludiqueLink, { opacity: 0, y: 30, scale: 0.96 })
+
+  gsap.to(ludiqueLink, {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    duration: 0.9,
+    ease: 'back.out(1.5)',
+  })
+
+  gsap.to('#ludique-orb-one', {
+    x: 38,
+    y: 18,
+    duration: 3,
+    repeat: -1,
+    yoyo: true,
+    ease: 'sine.inOut',
+  })
+
+  gsap.to('#ludique-orb-two', {
+    x: -32,
+    y: -14,
+    duration: 3.6,
+    repeat: -1,
+    yoyo: true,
+    ease: 'sine.inOut',
+  })
+
+  ludiqueLink.addEventListener('mouseenter', () => {
+    gsap.to(ludiqueLink, {
+      y: -6,
+      scale: 1.015,
+      duration: 0.35,
+      ease: 'power2.out',
+    })
+  })
+
+  ludiqueLink.addEventListener('mouseleave', () => {
+    gsap.to(ludiqueLink, {
+      y: 0,
+      scale: 1,
+      duration: 0.35,
+      ease: 'power2.out',
+    })
+  })
+}
+
 const themeControllers = document.querySelectorAll('.theme-controller')
 const savedTheme = localStorage.getItem('site-theme')
 const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
@@ -211,7 +261,7 @@ if (realscrollScene) {
     })
 }
 
-const pageTitle = document.querySelector('.page-title')
+const pageTitle = document.querySelector('.page-title:not(.split-title)')
 
 if (pageTitle) {
   const titleSplit = SplitText.create(pageTitle, { type: 'chars' })

@@ -2,6 +2,12 @@ import './style.css'; import 'photoswipe/style.css'; import './contact.js'
 import PhotoSwipeLightbox from 'photoswipe/lightbox'
 import gsap from 'gsap'; import { SplitText } from 'gsap/SplitText'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'; import { ScrollTrigger } from 'gsap/ScrollTrigger'; import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
+import ambientUrl from '../assets/Ethereal_Ambient_Music_Copyright_Free.wav?url'
+import scrollUrl from '../assets/scroll.wav?url'
+import portalEnterUrl from '../assets/portal_enter.wav?url'
+import capsulePickupUrl from '../assets/capsulepickup.wav?url'
+import cartoonJumpUrl from '../assets/cartoon-jump-6462.mp3?url'
+import logoSvgUrl from '../assets/logo_no_background.svg?url'
 
 // Configuration générale des extensions GSAP et des sélecteurs.
 gsap.registerPlugin(SplitText, MotionPathPlugin, ScrollTrigger, DrawSVGPlugin)
@@ -11,10 +17,10 @@ const scrollOptions=(trigger,options={})=>({trigger,start:'top 85%',end:'bottom 
 const revealTitle=t=>gsap.from(SplitText.create(t,{type:'chars'}).chars,{y:35,opacity:0,rotation:8,duration:.6,stagger:.05,ease:'back.out(1.7)'})
 
 // Gestion du son ambiant et des effets sonores.
-const ambient=new Audio('/assets/Ethereal_Ambient_Music_Copyright_Free.wav')
+const ambient=new Audio(ambientUrl)
 const effects={
-  scroll:new Audio('/assets/scroll.wav'), portal_enter:new Audio('/assets/portal_enter.wav'),
-  capsulepickup:new Audio('/assets/capsulepickup.wav'), 'cartoon-jump-6462':new Audio('/assets/cartoon-jump-6462.mp3'),
+  scroll:new Audio(scrollUrl), portal_enter:new Audio(portalEnterUrl),
+  capsulepickup:new Audio(capsulePickupUrl), 'cartoon-jump-6462':new Audio(cartoonJumpUrl),
 }
 const toggle=$('#sound-toggle'), AP='ambient-position', PE='pending-sound-effect'
 ambient.loop=true; ambient.volume=.25; ambient.preload='auto'
@@ -89,7 +95,13 @@ window.addEventListener('play-sound',e=>playSound(e.detail))
 
 // Animation de la galerie avec PhotoSwipe.
 const gallery=$('#skyhigh-gallery')
-if(gallery)new PhotoSwipeLightbox({gallery:'#skyhigh-gallery',children:'a',pswpModule:()=>import('photoswipe')}).init()
+if(gallery){
+  gallery.querySelectorAll('a').forEach(link=>{
+    const image=$('img',link)
+    if(image)link.href=image.src
+  })
+  new PhotoSwipeLightbox({gallery:'#skyhigh-gallery',children:'a',pswpModule:()=>import('photoswipe')}).init()
+}
 
 // Animation d'entrée et flottement du lien ludique.
 const ludique=$('#ludique-link')
@@ -167,7 +179,7 @@ if(logoMotion){
 const logoDraw=$('#logo-draw-scene')
 if(logoDraw){
   soundInteraction(logoDraw,'cartoon-jump-6462');const container=$('#logo-draw-container',logoDraw)
-  fetch('/assets/logo_no_background.svg').then(r=>{if(!r.ok)throw Error('Impossible de charger le logo SVG');return r.text()}).then(markup=>{
+  fetch(logoSvgUrl).then(r=>{if(!r.ok)throw Error('Impossible de charger le logo SVG');return r.text()}).then(markup=>{
     container.innerHTML=markup
     const svg=$('svg',container),paths=$$('path',container);if(!svg||!paths.length)return
     svg.setAttribute('class','h-auto w-full');svg.setAttribute('fill','none')

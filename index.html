@@ -2,24 +2,24 @@
 <html lang="fr" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Accueil</title>
   </head>
   <body class="min-h-screen flex flex-col">
     <header class="navbar flex-wrap items-center gap-2 bg-base-100 border-b border-base-300 px-3 sm:px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:flex-nowrap">
       <div class="navbar-start flex-1 md:flex-none md:w-full md:justify-start">
-        <a href="./index.html" aria-label="Accueil" class="flex items-center gap-2">
-          <img src="./assets/logo.png" alt="Logo SKYHIGH" class="h-10 w-10 object-contain" />
+        <a href="/index.html" aria-label="Accueil" class="flex items-center gap-2">
+          <img src="/assets/logo.png" alt="Logo SKYHIGH" class="h-10 w-10 object-contain" />
           <span class="font-bold">SKYHIGH</span>
         </a>
       </div>
 
       <nav class="navbar-center order-3 w-full md:order-none md:w-auto md:flex-1 lg:flex-row lg:flex-nowrap lg:justify-center" aria-label="Navigation principale">
         <ul class="menu menu-horizontal flex-nowrap w-full justify-center gap-1 px-1 md:w-auto">
-          <li><a class="btn btn-ghost btn-xs sm:btn-sm" href="./index.html" aria-current="page">Accueil</a></li>
-          <li><a class="btn btn-ghost btn-xs sm:btn-sm" href="./jeu.html">Jeu</a></li>
-          <li><a class="btn btn-ghost btn-xs sm:btn-sm" href="./contact.html">Contact</a></li>
+          <li><a class="btn btn-ghost btn-xs sm:btn-sm" href="/index.html" aria-current="page">Accueil</a></li>
+          <li><a class="btn btn-ghost btn-xs sm:btn-sm" href="/jeu.html">Jeu</a></li>
+          <li><a class="btn btn-ghost btn-xs sm:btn-sm" href="/contact.html">Contact</a></li>
         </ul>
       </nav>
 
@@ -39,7 +39,7 @@
       <section class="relative mt-6 min-h-72 overflow-hidden rounded-3xl border border-base-300 sm:min-h-96" aria-label="Présentation SKYHIGH">
         <video
           class="absolute inset-0 h-full w-full object-cover"
-          src="./assets/footage.mp4"
+          src="/assets/footage.mp4"
           autoplay
           muted
           loop
@@ -51,7 +51,7 @@
         <div class="relative z-10 flex min-h-72 flex-col items-center justify-center px-6 text-center text-white sm:min-h-96">
           <p class="text-xs font-bold uppercase tracking-widest sm:text-sm">Explorez l’univers SKYHIGH</p>
           <h2 class="mt-3 max-w-xl text-3xl font-bold sm:text-4xl lg:text-5xl">Prenez votre envol</h2>
-          <a href="./jeu.html" class="btn btn-primary btn-wide mt-7 sm:btn-lg">Jouer maintenant</a>
+          <a href="/jeu.html" class="btn btn-primary btn-wide mt-7 sm:btn-lg">Jouer maintenant</a>
         </div>
       </section>
 
@@ -59,7 +59,7 @@
         <svg class="absolute inset-0 h-full w-full" viewBox="0 0 1000 300" preserveAspectRatio="none" fill="none" aria-hidden="true">
           <path id="logo-motion-path" d="M 120 220 C 260 70, 400 70, 500 150 C 600 230, 740 230, 880 80" stroke="currentColor" stroke-width="3" stroke-dasharray="10 12" opacity="0.18" />
         </svg>
-        <img id="logo-motion-item" src="./assets/logo_no_background.svg" alt="" class="absolute left-0 top-0 h-16 w-16 object-contain sm:h-28 sm:w-28" />
+        <img id="logo-motion-item" src="/assets/logo_no_background.svg" alt="" class="absolute left-0 top-0 h-16 w-16 object-contain sm:h-28 sm:w-28" />
       </section>
 
       <section class="mx-auto mt-8 max-w-4xl rounded-3xl border border-base-300 bg-base-100 p-6 sm:p-8" aria-labelledby="lancement-title">
@@ -79,8 +79,8 @@
       <h2 class="page-title split-title mt-8 text-center text-2xl font-bold sm:text-3xl">Contact</h2>
 
       <section id="realscroll-timeline" class="relative z-10 mx-auto mt-8 h-32 w-full max-w-xl overflow-hidden rounded-3xl border border-base-300 bg-base-200 sm:h-40 lg:h-44 lg:max-w-2xl" aria-label="Animation realscroll SKYHIGH">
-        <a href="./contact.html" aria-label="Contacter SKYHIGH" class="absolute left-1/2 top-1/2 z-10 block w-[30%] max-w-xs -translate-x-1/2 -translate-y-1/2 sm:w-[28%]">
-          <img id="realscroll-image" src="./assets/realscroll.png" alt="Realscroll SKYHIGH" class="w-full object-contain" />
+        <a href="/contact.html" aria-label="Contacter SKYHIGH" class="absolute left-1/2 top-1/2 z-10 block w-[30%] max-w-xs -translate-x-1/2 -translate-y-1/2 sm:w-[28%]">
+          <img id="realscroll-image" src="/assets/realscroll.png" alt="Realscroll SKYHIGH" class="w-full object-contain" />
         </a>
       </section>
     </main>
@@ -89,6 +89,6 @@
       <p>Projet étudiant réalisé par Vasile Dominique Sulici.<br />Techniques d'intégration multimédia, Collège Montmorency.<br />Assets de Papermouse Productions.</p>
     </footer>
 
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

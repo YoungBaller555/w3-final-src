@@ -1,42 +1,23 @@
 import emailjs from '@emailjs/browser'
+import { playSound } from './sound.js'
 
-const formulaire = document.querySelector('#formulaire-contact')
-
-if (formulaire) {
+const form = document.querySelector('#formulaire-contact')
+if (form) {
   emailjs.init({ publicKey: 'nAJKNHs5lb7xe2OMx' })
-
-  const SERVICE_ID = 'service_nipsx7r'
-  const TEMPLATE_ID = 'template_fxzitjm'
-  const bouton = formulaire.querySelector("button[type='submit']")
-  const retour = document.querySelector('#retour-envoi')
-
-  formulaire.addEventListener('submit', (event) => {
-    event.preventDefault()
-
-    if (bouton) bouton.disabled = true
-
-    const templateParams = {
-      mon_sujet: formulaire.elements.sujet?.value ?? '',
-      mon_message: formulaire.elements.message?.value ?? '',
-      email: formulaire.elements.courriel?.value ?? '',
-    }
-
-    emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
-      .then(() => {
-        if (retour) {
-          retour.className = 'alert alert-success'
-          retour.textContent = 'Merci ! Votre message a bien été envoyé.'
-        }
-        formulaire.reset()
+  const button = form.querySelector("button[type='submit']")
+  const feedback = document.querySelector('#retour-envoi')
+  const notify = (type, message) => {
+    if (feedback) { feedback.className = `alert alert-${type}`; feedback.textContent = message }
+  }
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault(); if (button) button.disabled = true
+    try {
+      await emailjs.send('service_nipsx7r', 'template_fxzitjm', {
+        mon_sujet: form.elements.sujet?.value ?? '', mon_message: form.elements.message?.value ?? '',
+        email: form.elements.courriel?.value ?? '',
       })
-      .catch(() => {
-        if (retour) {
-          retour.className = 'alert alert-error'
-          retour.textContent = "Oups ! L'envoi a échoué. Veuillez réessayer plus tard."
-        }
-      })
-      .finally(() => {
-        if (bouton) bouton.disabled = false
-      })
+      notify('success', 'Merci ! Votre message a bien été envoyé.'); form.reset(); playSound('portal_enter')
+    } catch { notify('error', "Oups ! L'envoi a échoué. Veuillez réessayer plus tard.") }
+    finally { if (button) button.disabled = false }
   })
 }

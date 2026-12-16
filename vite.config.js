@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/w3-final-src/',
   plugins: [tailwindcss()],
   build: {
     rolldownOptions: {

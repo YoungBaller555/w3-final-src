@@ -2,6 +2,12 @@ import './style.css'; import 'photoswipe/style.css'; import './contact.js'
 import PhotoSwipeLightbox from 'photoswipe/lightbox'
 import gsap from 'gsap'; import { SplitText } from 'gsap/SplitText'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'; import { ScrollTrigger } from 'gsap/ScrollTrigger'; import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
+import ambientUrl from '../assets/Ethereal_Ambient_Music_Copyright_Free.wav'
+import scrollUrl from '../assets/scroll.wav'
+import portalUrl from '../assets/portal_enter.wav'
+import capsuleUrl from '../assets/capsulepickup.wav'
+import jumpUrl from '../assets/cartoon-jump-6462.mp3'
+import logoUrl from '../assets/logo_no_background.svg?url'
 
 // Configuration générale des extensions GSAP et des sélecteurs.
 gsap.registerPlugin(SplitText, MotionPathPlugin, ScrollTrigger, DrawSVGPlugin)
@@ -11,10 +17,10 @@ const scrollOptions=(trigger,options={})=>({trigger,start:'top 85%',end:'bottom 
 const revealTitle=t=>gsap.from(SplitText.create(t,{type:'chars'}).chars,{y:35,opacity:0,rotation:8,duration:.6,stagger:.05,ease:'back.out(1.7)'})
 
 // Gestion du son ambiant et des effets sonores.
-const ambient=new Audio('/assets/Ethereal_Ambient_Music_Copyright_Free.wav')
+const ambient=new Audio(ambientUrl)
 const effects={
-  scroll:new Audio('/assets/scroll.wav'), portal_enter:new Audio('/assets/portal_enter.wav'),
-  capsulepickup:new Audio('/assets/capsulepickup.wav'), 'cartoon-jump-6462':new Audio('/assets/cartoon-jump-6462.mp3'),
+  scroll:new Audio(scrollUrl), portal_enter:new Audio(portalUrl),
+  capsulepickup:new Audio(capsuleUrl), 'cartoon-jump-6462':new Audio(jumpUrl),
 }
 const toggle=$('#sound-toggle'), AP='ambient-position', PE='pending-sound-effect'
 ambient.loop=true; ambient.volume=.25; ambient.preload='auto'
@@ -167,7 +173,7 @@ if(logoMotion){
 const logoDraw=$('#logo-draw-scene')
 if(logoDraw){
   soundInteraction(logoDraw,'cartoon-jump-6462');const container=$('#logo-draw-container',logoDraw)
-  fetch('/assets/logo_no_background.svg').then(r=>{if(!r.ok)throw Error('Impossible de charger le logo SVG');return r.text()}).then(markup=>{
+  fetch(logoUrl).then(r=>{if(!r.ok)throw Error('Impossible de charger le logo SVG');return r.text()}).then(markup=>{
     container.innerHTML=markup
     const svg=$('svg',container),paths=$$('path',container);if(!svg||!paths.length)return
     svg.setAttribute('class','h-auto w-full');svg.setAttribute('fill','none')

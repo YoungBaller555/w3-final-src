@@ -1,5 +1,4 @@
 import emailjs from '@emailjs/browser'
-import { playSound } from './sound.js'
 
 const form = document.querySelector('#formulaire-contact')
 if (form) {
@@ -16,7 +15,8 @@ if (form) {
         mon_sujet: form.elements.sujet?.value ?? '', mon_message: form.elements.message?.value ?? '',
         email: form.elements.courriel?.value ?? '',
       })
-      notify('success', 'Merci ! Votre message a bien été envoyé.'); form.reset(); playSound('portal_enter')
+      notify('success', 'Merci ! Votre message a bien été envoyé.'); form.reset()
+      window.dispatchEvent(new CustomEvent('play-sound', { detail: 'portal_enter' }))
     } catch { notify('error', "Oups ! L'envoi a échoué. Veuillez réessayer plus tard.") }
     finally { if (button) button.disabled = false }
   })

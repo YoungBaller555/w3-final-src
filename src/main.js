@@ -1,8 +1,111 @@
-import './style.css'; import 'photoswipe/style.css'; import { playSound } from './sound.js'; import './contact.js'
+import './style.css'; import 'photoswipe/style.css'; import './contact.js'
 import PhotoSwipeLightbox from 'photoswipe/lightbox'
 import gsap from 'gsap'; import { SplitText } from 'gsap/SplitText'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'; import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
+
+// Son ambiant, effets et reprise après navigation.
+const ambient = new Audio('/assets/Ethereal_Ambient_Music_Copyright_Free.wav')
+const effects = {
+  scroll: new Audio('/assets/scroll.wav'), portal_enter: new Audio('/assets/portal_enter.wav'),
+  capsulepickup: new Audio('/assets/capsulepickup.wav'),
+  'cartoon-jump-6462': new Audio('/assets/cartoon-jump-6462.mp3'),
+}
+const soundToggle = document.querySelector('#sound-toggle')
+const AP = 'ambient-position', PE = 'pending-sound-effect'
+ambient.loop = true; ambient.volume = 0.25; ambient.preload = 'auto'
+Object.values(effects).forEach((audio) => { audio.volume = 0.8; audio.preload = 'auto' })
+let enabled = localStorage.getItem('sound-enabled') !== 'false'
+let starting = false
+const savedAmbientPosition = sessionStorage.getItem(AP)
+let restoring = enabled && savedAmbientPosition !== null
+const activeEffects = new Map()
+const stop = (audio) => { audio.pause(); audio.currentTime = 0 }
+const updateToggle = () => {
+  if (!soundToggle) return
+  soundToggle.textContent = enabled ? '🔊' : '🔇'
+  soundToggle.setAttribute('aria-label', enabled ? 'Désactiver le son' : 'Activer le son')
+  soundToggle.setAttribute('aria-pressed', String(enabled))
+}
+const startAmbient = () => {
+  if (!enabled || restoring || !ambient.paused || starting) return
+  starting = true
+  ambient.play().then(() => { starting = false }).catch((error) => {
+    starting = false
+    if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') console.error("Impossible de lancer l'ambiance sonore.", error)
+  })
+}
+const playSound = (name, startAt = 0) => {
+  const audio = effects[name]
+  if (!audio || !enabled) return Promise.resolve(false)
+  stop(audio)
+  if (Number.isFinite(startAt) && startAt > 0 && startAt < audio.duration) audio.currentTime = startAt
+  return new Promise((resolve) => {
+    let finished = false
+    const finish = (played) => {
+      if (finished) return
+      finished = true
+      audio.removeEventListener('ended', ended); audio.removeEventListener('error', failed)
+      if (activeEffects.get(name) === finish) activeEffects.delete(name)
+      resolve(played)
+    }
+    const ended = () => finish(true)
+    const failed = () => { console.error(`Impossible de charger l'effet sonore « ${name} ».`); finish(false) }
+    audio.addEventListener('ended', ended, { once: true })
+    audio.addEventListener('error', failed, { once: true })
+    activeEffects.set(name, finish)
+    audio.play().catch((error) => {
+      if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') console.error(`Impossible de jouer l'effet sonore « ${name} ».`, error)
+      finish(false)
+    })
+  })
+}
+updateToggle()
+const restoreAmbient = () => {
+  const position = Number(savedAmbientPosition)
+  if (Number.isFinite(position) && ambient.duration) ambient.currentTime = position % ambient.duration
+  sessionStorage.removeItem(AP); restoring = false; startAmbient()
+}
+if (restoring) {
+  if (ambient.readyState >= 1) restoreAmbient()
+  else ambient.addEventListener('loadedmetadata', restoreAmbient, { once: true })
+} else startAmbient()
+document.addEventListener('pointerdown', (event) => { if (!soundToggle?.contains(event.target)) startAmbient() }, { passive: true })
+document.addEventListener('keydown', (event) => { if (event.target !== soundToggle) startAmbient() })
+soundToggle?.addEventListener('click', () => {
+  enabled = !enabled
+  localStorage.setItem('sound-enabled', String(enabled)); updateToggle()
+  if (enabled) startAmbient()
+  else {
+    stop(ambient)
+    Object.entries(effects).forEach(([name, audio]) => { stop(audio); activeEffects.get(name)?.(false) })
+    sessionStorage.removeItem(AP); sessionStorage.removeItem(PE)
+  }
+})
+const resumeEffect = (name, position) => {
+  playSound(name, position).then((played) => {
+    if (played || !enabled) { sessionStorage.removeItem(PE); return }
+    const retry = () => { document.removeEventListener('pointerdown', retry); document.removeEventListener('keydown', retry); resumeEffect(name, position) }
+    document.addEventListener('pointerdown', retry, { once: true }); document.addEventListener('keydown', retry, { once: true })
+  })
+}
+const pendingEffect = sessionStorage.getItem(PE)
+if (pendingEffect) {
+  const [name, position] = pendingEffect.split(':')
+  if (enabled && effects[name]) {
+    const resume = () => resumeEffect(name, Number(position))
+    if (effects[name].readyState >= 1) resume()
+    else effects[name].addEventListener('loadedmetadata', resume, { once: true })
+  } else sessionStorage.removeItem(PE)
+}
+window.addEventListener('pagehide', () => {
+  if (enabled) {
+    sessionStorage.setItem(AP, String(ambient.currentTime))
+    const active = Object.entries(effects).find(([, audio]) => !audio.paused)
+    if (active) sessionStorage.setItem(PE, `${active[0]}:${active[1].currentTime}`)
+  } else sessionStorage.removeItem(AP)
+})
+window.addEventListener('play-sound', (event) => playSound(event.detail))
 
 // Configuration GSAP partagée et fonctions utilitaires.
 gsap.registerPlugin(SplitText, MotionPathPlugin, ScrollTrigger, DrawSVGPlugin)
